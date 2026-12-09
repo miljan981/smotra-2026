@@ -200,6 +200,16 @@
   .work .open-pdf{color:var(--gold-deep);font-weight:600}
   /* gallery */
   .g-group{margin-bottom:60px}
+  .aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .aw-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px}
+  .aw-kind{font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .aw-kind::before{content:"";width:22px;height:2px;background:var(--gold)}
+  .aw-item{padding:16px 0 18px;border-top:1px solid var(--line)}
+  .aw-item:first-of-type{border-top:none;padding-top:4px}
+  .aw-names{font-family:var(--serif);font-size:1.18rem;font-weight:700;color:var(--pine);line-height:1.3;margin-bottom:6px}
+  .aw-title{color:var(--ink);font-size:.95rem;line-height:1.55}
+  .aw-note{color:var(--muted);font-size:.82rem;margin-top:6px}
+  @media(max-width:760px){.aw-grid{grid-template-columns:1fr}.aw-col{padding:22px 20px 6px}}
   .g-year{font-family:var(--serif);font-size:2.2rem;color:var(--ink);font-weight:700;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
   .g-year::after{content:"";flex:1;height:1px;background:var(--line)}
   .g-count{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:400}
@@ -331,7 +341,7 @@ const T = {
     citing:["In text — more than two authors: (Pejić et al., 2013)","In text — two authors: (Stančić and Šahinović, 1995)","References sorted alphabetically by first author's surname, 9 pt."],
     importantB:"Important.", importantT:" Papers not prepared according to these instructions will not be considered for publishing. The text will not be proof-read — please ensure grammatical correctness.",
     galleryTitle:"Gallery", gallerySub:"Moments from the conference, year by year.", photosWord:"photos", galEmpty:"Photos will be added by the organizers.",
-    awardsTitle:"Awards", awardsSub:"Best oral presentation and best poster are awarded in each scientific area.", bestOral:"Best oral presentation", bestPoster:"Best poster", awardDesc:"Awarded per scientific area.",
+    awardsTitle:"Awards", awardsSub:"The best oral presentations and posters receive awards bearing the name of academician Dr Petar Drezgić.", awWinners:"winners", bestOral:"Best oral presentation", bestPoster:"Best poster", awardDesc:"Awarded per scientific area.",
     contactTitle:"Get in touch", contactSub:"For any questions about registration, papers or the programme.", lEmail:"Email", lWebsite:"Website", lInstagram:"Instagram", lAddress:"Address", addressVal:"Trg Dositeja Obradovića 8, 21000 Novi Sad, Serbia", registerCard:"Register", registerText:"Registration deadline extended to 10.10.2026.", facultyName:"Faculty of Agriculture, University of Novi Sad", openMaps:"Open in Google Maps" }
 };
 
@@ -596,10 +606,33 @@ function Awards({lang}){
   const [aw,setAw]=useState(null);
   useEffect(()=>{fetchContent("award").then(setAw);},[]);
   const list=aw||[];
+  const years=[...new Set(list.map(a=>a.year||"—"))].sort().reverse();
+  const isPoster=k=>/poster/i.test(k||"");
+  const isOral=k=>/oral/i.test(k||"");
+  const Col=({label,items})=> items.length===0?null:
+    <div className="aw-col">
+      <div className="aw-kind">{label}</div>
+      {items.map(a=><div className="aw-item" key={a.id}>
+        <div className="aw-names">{a.authors}</div>
+        <div className="aw-title">{a.title}</div>
+        {(a.area||a.extra) && <div className="aw-note">{[a.area,a.extra].filter(Boolean).join(" — ")}</div>}
+      </div>)}
+    </div>;
   return <section className="page"><div className="wrap">
     <div className="eyebrow">— {t.nav.awards}</div><h1 className="serif">{t.awardsTitle}</h1>
     <p className="intro">{t.awardsSub}</p>
-    {list.length>0 ? <div className="adm-cards">{list.map(a=>(<div className="adm-card" key={a.id}><div className="lbl">{[a.year,a.kind].filter(Boolean).join(" · ")}</div><div className="t serif">{a.title}</div><div className="a">{a.authors}</div><div className="ar">{[a.area,a.extra].filter(Boolean).join(" — ")}</div></div>))}</div>
+    {!aw ? <p style={{color:"var(--muted)"}}>…</p> :
+     list.length>0 ? years.map(y=>{
+       const ys=list.filter(a=>(a.year||"—")===y);
+       const oral=ys.filter(a=>isOral(a.kind)), poster=ys.filter(a=>isPoster(a.kind)), other=ys.filter(a=>!isOral(a.kind)&&!isPoster(a.kind));
+       return <div className="g-group" key={y}>
+         <div className="g-year">{y} <span className="g-count">{ys.length} {t.awWinners}</span></div>
+         <div className="aw-grid">
+           <Col label={t.bestOral} items={oral} />
+           <Col label={t.bestPoster} items={poster} />
+           {other.length>0 && <Col label="Special awards" items={other} />}
+         </div>
+       </div>;})
       : <div className="grid2"><div className="card"><div className="serif" style={{fontSize:"1.4rem",marginBottom:8}}>{t.bestOral}</div><p style={{color:"var(--muted)"}}>{t.awardDesc}</p></div><div className="card"><div className="serif" style={{fontSize:"1.4rem",marginBottom:8}}>{t.bestPoster}</div><p style={{color:"var(--muted)"}}>{t.awardDesc}</p></div></div>}
   </div></section>;
 }
