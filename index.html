@@ -341,7 +341,7 @@ const T = {
     citing:["In text — more than two authors: (Pejić et al., 2013)","In text — two authors: (Stančić and Šahinović, 1995)","References sorted alphabetically by first author's surname, 9 pt."],
     importantB:"Important.", importantT:" Papers not prepared according to these instructions will not be considered for publishing. The text will not be proof-read — please ensure grammatical correctness.",
     galleryTitle:"Gallery", gallerySub:"Moments from the conference, year by year.", photosWord:"photos", galEmpty:"Photos will be added by the organizers.",
-    awardsTitle:"Awards", awardsSub:"The best oral presentations and posters receive awards bearing the name of academician Dr Petar Drezgić.", awWinners:"winners", bestOral:"Best oral presentation", bestPoster:"Best poster", awardDesc:"Awarded per scientific area.",
+    awardsTitle:"Awards", awardsSub:"The best oral presentations and posters receive awards bearing the name of academician Dr Petar Drezgić.", awWinners:"winners", bestOral:"Best oral presentation", bestPoster:"Best poster", bestOralPl:"Best oral presentations", bestPosterPl:"Best posters", awardDesc:"Awarded per scientific area.",
     contactTitle:"Get in touch", contactSub:"For any questions about registration, papers or the programme.", lEmail:"Email", lWebsite:"Website", lInstagram:"Instagram", lAddress:"Address", addressVal:"Trg Dositeja Obradovića 8, 21000 Novi Sad, Serbia", registerCard:"Register", registerText:"Registration deadline extended to 10.10.2026.", facultyName:"Faculty of Agriculture, University of Novi Sad", openMaps:"Open in Google Maps" }
 };
 
@@ -628,8 +628,8 @@ function Awards({lang}){
        return <div className="g-group" key={y}>
          <div className="g-year">{y} <span className="g-count">{ys.length} {t.awWinners}</span></div>
          <div className="aw-grid">
-           <Col label={t.bestOral} items={oral} />
-           <Col label={t.bestPoster} items={poster} />
+           <Col label={oral.length>1?t.bestOralPl:t.bestOral} items={oral} />
+           <Col label={poster.length>1?t.bestPosterPl:t.bestPoster} items={poster} />
            {other.length>0 && <Col label="Special awards" items={other} />}
          </div>
        </div>;})
