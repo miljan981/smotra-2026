@@ -4,14 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/png" href="/media/favicon-conf.png">
-<title>Student Conference Novi Sad — 50th Golden Jubilee (Nov 18–19, 2026)</title>
+<title>Student Conference Novi Sad — 51st Conference, 2027</title>
+<meta name="description" content="The 51st Conference for Students of Agriculture and Veterinary Medicine, Novi Sad, 2027. Proceedings, awards and photos from previous conferences.">
+<meta name="theme-color" content="#123b34">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Student Conference Novi Sad — 51st Conference, 2027">
+<meta property="og:description" content="The 51st Conference for Students of Agriculture and Veterinary Medicine, Novi Sad, 2027. Proceedings, awards and photos from previous conferences.">
+<meta property="og:image" content="https://student-conference-novisad.vercel.app/media/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600;1,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.6/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
 <style>
   :root{
     --cream:#f8f6ef; --cream2:#efece2; --paper:#fffefb;
@@ -35,8 +41,8 @@
   .brand .bt{font-family:var(--serif);font-size:1.28rem;line-height:1;color:var(--ink)}
   .brand .bs{font-size:.62rem;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-top:3px}
   nav.menu{display:flex;align-items:center;gap:22px}
-  nav.menu button.link{background:none;border:none;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);cursor:pointer;padding:6px 0;position:relative;white-space:nowrap}
-  nav.menu button.link:hover{color:var(--pine-soft)}
+  nav.menu .link{background:none;border:none;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);cursor:pointer;padding:6px 0;position:relative;white-space:nowrap;line-height:1.2}
+  nav.menu .link:hover{color:var(--pine-soft)}
   nav.menu button.link.active::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold-deep)}
   .lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
   .lang button{background:none;border:none;padding:5px 11px;font-size:.72rem;letter-spacing:.1em;cursor:pointer;color:var(--muted);font-family:var(--sans)}
@@ -197,12 +203,12 @@
   .pcover .py{font-family:var(--serif);font-size:2.5rem;color:var(--gold);font-weight:700;line-height:1;font-style:italic}
   .pcover .pl{font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-top:7px}
   .pcover .pm{margin-bottom:9px;opacity:.95}
-  .work .open-pdf{color:var(--gold-deep);font-weight:600}
+  .work .open-pdf{color:#8a6f1e;font-weight:600}
   /* gallery */
   .g-group{margin-bottom:60px}
   .aw-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .aw-col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 10px}
-  .aw-kind{font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .aw-kind{font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#8a6f1e;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
   .aw-kind::before{content:"";width:22px;height:2px;background:var(--gold)}
   .aw-item{padding:16px 0 18px;border-top:1px solid var(--line)}
   .aw-item:first-of-type{border-top:none;padding-top:4px}
@@ -249,15 +255,11 @@
   .mmenu.open{display:block;position:absolute;top:78px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(18,59,52,.12);padding:10px 22px 18px;z-index:70}
   .mmenu button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:14px 4px;font-family:var(--sans);font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);cursor:pointer}
   .mmenu button:last-child{border-bottom:none}
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:clip}
   @media(max-width:960px){
     .hero-grid,.cta-grid,.about-grid,.instr-grid{grid-template-columns:1fr}
     .hero-photo img{height:380px}
     .areas,.works,.stats .wrap,.grid2,.fgrid,.adm-cards{grid-template-columns:1fr 1fr}
-    nav.menu .link{display:none}
-    nav.menu .pill-cta{display:none}
-    nav.menu .admin-link{display:none}
-    .burger{display:flex}
     .quick{position:static}
     .wrap{padding:0 22px}
     .hero{padding-top:40px}
@@ -270,6 +272,25 @@
     .cta-sep{width:auto;height:1px}
     .float-deadline{position:static;margin-top:14px}
   }
+  @media(max-width:1240px){
+    nav.menu .link,nav.menu .pill-cta,nav.menu .admin-link{display:none}
+    .burger{display:flex}
+  }
+  .works.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:960px){.works.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:640px){.works,.works.three{grid-template-columns:1fr}}
+  .grid2>*{min-width:0}
+  .info-list .r span,.info-list .r a{min-width:0;overflow-wrap:anywhere}
+  .info-list a,footer .fcol a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+  .info-list a:hover,footer .fcol a:hover{text-decoration-color:var(--gold-deep)}
+  @media(max-width:640px){.info-list b{min-width:84px}.info-list a{font-size:.88rem}}
+  .gph{position:relative;overflow:hidden;background:var(--cream2)}
+  .gph img{width:100%;height:100%;object-fit:cover;display:block}
+  :focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px}
+  .recap .g-grid{grid-template-columns:repeat(3,1fr)}
+  .recap .gph{height:230px}
+  .recap-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  @media(max-width:640px){.recap .g-grid{grid-template-columns:1fr}.recap .gph{height:200px}}
   .brand-logo{height:50px;width:auto;display:block}
   .brand-faculty{height:48px}
   .brand-div{width:1px;height:36px;background:var(--line);flex-shrink:0}
@@ -291,517 +312,9 @@
 </head>
 <body>
 <div id="root"></div>
-<script type="text/babel">
-const { useState, useEffect } = React;
-const API = "";
-const GFORM = "https://forms.gle/aBic6qB4Xnpw4Ct69";
-const WHEAT = "/media/hero.jpg";
-const DEFAULT_AREAS = ["Plant production and precision agriculture","Landscape architecture","Fruit growing and horticulture","Plant protection","Animal science","Food quality and safety","Agricultural engineering","Water management","Agricultural economics","Veterinary medicine","Biotechnology"];
-const FALLBACK_CONF = {id:1, areas:DEFAULT_AREAS, status:"open"};
-const AREAS_SR=["Ratarstvo i precizna poljoprivreda","Pejzažna arhitektura","Voćarstvo i hortikultura","Zaštita bilja","Stočarstvo","Kvalitet i bezbednost hrane","Poljoprivredna tehnika","Uređenje voda","Agroekonomija","Veterinarska medicina","Biotehnologija"];
-function areaLabel(a,lang){ if(lang!=="sr") return a; const i=DEFAULT_AREAS.indexOf(a); return i>=0?AREAS_SR[i]:a; }
-
-const fetchContent=(type)=>fetch(API+"/api/content?type="+type).then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch("/data/"+type+".json").then(r=>r.ok?r.json():[]).catch(()=>[]));
-const fetchTemplates=()=>fetch(API+"/api/templates").then(r=>{if(!r.ok)throw 0;return r.json();}).catch(()=>fetch("/data/templates.json").then(r=>r.ok?r.json():[]).catch(()=>[]));
-
-const T = {
-  en:{ nav:{home:"Home",about:"About",instructions:"Instructions",proceedings:"Proceedings",gallery:"Gallery",awards:"Awards",contact:"Contact"},
-    submit:"Registration", badge:"Golden Jubilee — 50 Years", fifty:"Conference for Students",
-    leadTail:"of Agriculture & Veterinary Medicine — with international participation",
-    deadline:"Deadlines", dlReg:"Registration", dlPaper:"Full paper",
-    submitPaper:"Registration", sendPaper:"Send paper by e-mail", authorInstr:"Author instructions",
-    statYears:"Years", statPapers:"Published papers", statCountries:"Participating countries",
-    areasEyebrow:"Scientific areas", areasTitle:"Fifty years of research tradition",
-    areasSide:"Interdisciplinary exchange between young researchers.",
-    procTitle:"Proceedings books", procSub:"Full conference proceedings by year.", procEmpty:"Proceedings will be added by the organizers.",
-    viewAll:"View all", joinEyebrow:"Join us — 2026", registerBefore:"Register before", paperBefore:"Send full paper before",
-    joinTail:"with international participation. Interdisciplinary exchange between young researchers.",
-    regForm:"Google registration form", contactWord:"Contact", deadlines:"Deadlines",
-    footOrg:"Organized by the Faculty of Agriculture, University of Novi Sad",
-    footAddr:"Faculty of Agriculture, University of Novi Sad — Trg Dositeja Obradovića 8, 21000 Novi Sad, Serbia.",
-    footReg:"Registration deadline (extended): 10.10.2026", footPaper:"Full paper submission: 10.11.2026", footDates:"Conference: November 18–19, 2026", rights:"All rights reserved.",
-    aboutEyebrow:"About the conference", aboutTitleEm:"50", aboutTitleRest:" years of student science.",
-    aboutQuote:"“As the host and organizer of the Conference, the University of Novi Sad, Faculty of Agriculture has a special honor and pleasure to wish a warm welcome to all participants.”",
-    aboutP1:"The first Conference for students of agriculture and veterinary medicine with international participation was held in Novi Sad. To the present date, many papers from national and international authors have been presented — from Hungary (Gödöllő, Debrecen), Germany (Kassel), Slovakia (Nitra), Poland (Wrocław, Warsaw), Romania (Timișoara, Cluj, Bucharest, Sibiu), Bulgaria (Plovdiv), Russia (Moscow, Kemerovo), North Macedonia (Skopje, Bitola), Bosnia and Herzegovina (Sarajevo, Banja Luka) and Croatia (Zagreb).",
-    aboutP2a:"Since 2009, papers presented at the Conference are published in a special publication — the ", aboutP2b:"Proceedings of the Conference", aboutP2c:" — where all published papers have all elements of the original scientific paper. Students and mentors who wish to benefit more from the Conference are encouraged to publish their papers in the journal ", aboutP2d:"Contemporary Agriculture", aboutP2e:", published by the University of Novi Sad, Faculty of Agriculture.",
-    milestones:"Milestones",
-    ms1981:"The Faculty Council decides that the Conference is held in memory of academician Dr Petar Drezgić, whose name the Conference prizes bear.",
-    ms2009:"Papers presented at the Conference begin to be published in the official Proceedings, with all elements of the original scientific paper.",
-    ms2026:"Golden Jubilee — the 50th Conference, November 18–19, Novi Sad.",
-    inMemoriam:"In memoriam", inMemText1:"By decision of the Council of the University of Novi Sad, Faculty of Agriculture, made at its fourth meeting on 18 February 1981, the Conference is held in the memory of academician ", drezgic:"Dr Petar Drezgić", inMemText2:", professor — and the prizes awarded at the Conference bear his name.",
-    instrEyebrow:"Author instructions", instrTitle:"How to prepare and submit your paper",
-    quickActions:"Quick actions", regBtn:"Registration", regDeadline:"Registration deadline (extended): 10.10.2026", paperDeadline:"Full paper submission: 10.11.2026", papersEmail:"Papers are submitted by e-mail:", tplBtn:"Template (.docx)", instrBtn:"Instructions",
-    fmtHeading:"Formatting & length",
-    fmt:["Max 6 pages A4 (portrait), single spacing, including tables and figures.","Margins: 2.54 cm on all sides.","Font: Times New Roman, 10 pt, justified, first-line indent 0.6 cm. No pagination."],
-    structHeading:"Structure of the paper",
-    struct:[["Title","Uppercase, bold, 11 pt, centered — placed on the 5th line below the top margin."],["Author(s) & Mentor","Bold, 10 pt, centered. Followed by affiliation (University, Faculty, Department, Country) in small caps."],["Summary","Italic, 10 pt, justified, up to 500 characters — objective, method, results, conclusion."],["Keywords","3–6 words, italic, 10 pt."],["Chapters","INTRODUCTION · MATERIAL AND METHODS · RESULTS AND DISCUSSION · CONCLUSION"],["References","Sorted alphabetically by first author's surname, no numbering, 9 pt."]],
-    tablesHeading:"Tables, figures & equations",
-    tables:["Tables: minimum horizontal lines, 9 pt, placed in the text. Caption ABOVE the table.","Figures: TIF/JPG at 300 dpi, or vector CDR/AI. Caption BELOW the figure.","Equations: use MS Word Equation Editor, no screenshots. Center and number as (1)."],
-    citingHeading:"Citing references",
-    citing:["In text — more than two authors: (Pejić et al., 2013)","In text — two authors: (Stančić and Šahinović, 1995)","References sorted alphabetically by first author's surname, 9 pt."],
-    importantB:"Important.", importantT:" Papers not prepared according to these instructions will not be considered for publishing. The text will not be proof-read — please ensure grammatical correctness.",
-    galleryTitle:"Gallery", gallerySub:"Moments from the conference, year by year.", photosWord:"photos", galEmpty:"Photos will be added by the organizers.",
-    awardsTitle:"Awards", awardsSub:"The best oral presentations and posters receive awards bearing the name of academician Dr Petar Drezgić.", awWinners:"winners", bestOral:"Best oral presentation", bestPoster:"Best poster", bestOralPl:"Best oral presentations", bestPosterPl:"Best posters", awardDesc:"Awarded per scientific area.",
-    contactTitle:"Get in touch", contactSub:"For any questions about registration, papers or the programme.", lEmail:"Email", lWebsite:"Website", lInstagram:"Instagram", lAddress:"Address", addressVal:"Trg Dositeja Obradovića 8, 21000 Novi Sad, Serbia", registerCard:"Register", registerText:"Registration deadline extended to 10.10.2026.", facultyName:"Faculty of Agriculture, University of Novi Sad", openMaps:"Open in Google Maps" }
-};
-
-function WheatMark({color}){
-  const c=color||"#12403a";
-  return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-    <g transform="rotate(32 12 12)" fill={c}>
-      <path d="M12 2.6c1.7 1.5 1.7 3.9 0 5.4-1.7-1.5-1.7-3.9 0-5.4z"/>
-      <path d="M11.4 10.4C9.4 10.2 7.9 9 7.2 7c2 .2 3.5 1.4 4.2 3.4z"/>
-      <path d="M12.6 10.4c2-.2 3.5-1.4 4.2-3.4-2 .2-3.5 1.4-4.2 3.4z"/>
-      <path d="M11.4 14.4C9.4 14.2 7.9 13 7.2 11c2 .2 3.5 1.4 4.2 3.4z"/>
-      <path d="M12.6 14.4c2-.2 3.5-1.4 4.2-3.4-2 .2-3.5 1.4-4.2 3.4z"/>
-      <path d="M11.4 18.4C9.4 18.2 7.9 17 7.2 15c2 .2 3.5 1.4 4.2 3.4z"/>
-      <path d="M12.6 18.4c2-.2 3.5-1.4 4.2-3.4-2 .2-3.5 1.4-4.2 3.4z"/>
-      <rect x="11.55" y="9" width="0.9" height="12.4" rx="0.45"/>
-    </g>
-  </svg>;
-}
-function Nav({route,go,lang,admin,logout}){
-  const t=T[lang];
-  const [open,setOpen]=useState(false);
-  const items=[["home",t.nav.home],["about",t.nav.about],["instructions",t.nav.instructions],["proceedings",t.nav.proceedings],["gallery",t.nav.gallery],["awards",t.nav.awards],["contact",t.nav.contact]];
-  const nav=(k)=>{setOpen(false);go({name:k});};
-  return (
-    <header className="nav" style={{position:"sticky"}}><div className="wrap nav-in">
-      <div className="brand" onClick={()=>nav("home")}>
-        <img className="brand-logo" src="/media/logo-conference.png" alt="Student Conference Novi Sad" />
-        <span className="brand-div"></span>
-        <img className="brand-logo brand-faculty" src="/media/logo-faculty.png" alt="Faculty of Agriculture, University of Novi Sad" />
-      </div>
-      <nav className="menu">
-        {items.map(([k,l])=><button key={k} className={"link"+(route.name===k?" active":"")} onClick={()=>nav(k)}>{l}</button>)}
-        <a className="link" href="/media/agenda.pdf" target="_blank" rel="noreferrer" style={{textDecoration:"none"}}>Agenda</a>
-        <a className="pill-cta" href={GFORM} target="_blank" rel="noreferrer">{t.submit} ↗</a>
-        <button className={"admin-link"+(route.name==="admin"?"":" dim")} onClick={()=>nav("admin")}>Admin</button>
-        {admin && <button className="admin-link dim" onClick={logout}>Log out</button>}
-        <button className="burger" onClick={()=>setOpen(!open)} aria-label="Menu">{open?"✕":"☰"}</button>
-      </nav>
-      <div className={"mmenu"+(open?" open":"")}>
-        {items.map(([k,l])=><button key={k} onClick={()=>nav(k)}>{l}</button>)}
-        <a href="/media/agenda.pdf" target="_blank" rel="noreferrer" style={{display:"block",width:"100%",textAlign:"left",borderBottom:"1px solid var(--line)",padding:"14px 4px",fontSize:".92rem",letterSpacing:".08em",textTransform:"uppercase",color:"var(--ink)",textDecoration:"none"}}>Agenda ↗</a>
-        <a className="hl" href={GFORM} target="_blank" rel="noreferrer" style={{display:"block",width:"100%",textAlign:"left",borderBottom:"1px solid var(--line)",padding:"14px 4px",fontSize:".92rem",letterSpacing:".08em",textTransform:"uppercase",color:"var(--pine)",fontWeight:600}}>{t.submit} ↗</a>
-        <button onClick={()=>nav("admin")}>Admin</button>
-        {admin && <button onClick={()=>{setOpen(false);logout();}}>Log out</button>}
-      </div>
-    </div></header>
-  );
-}
-
-function Hero({go,lang}){
-  const t=T[lang];
-  return (<section className="hero"><div className="wrap hero-grid">
-    <div>
-      <span className="badge">✦ {t.badge}</span>
-      <h1><span className="fifty serif">50<sup>th</sup></span><span className="big serif">{t.fifty}</span></h1>
-      <p className="lead">{t.leadTail}</p>
-      <div className="hero-meta serif">18–19 November 2026 <span className="dot">·</span> Faculty of Agriculture <span className="dot">·</span> Novi Sad</div>
-      <div className="hero-actions">
-        <a className="btn btn-gold" href="/media/agenda.pdf" target="_blank" rel="noreferrer">Programme ↗</a>
-        <a className="btn btn-dark" href={GFORM} target="_blank" rel="noreferrer">{t.submitPaper} ↗</a>
-        <button className="btn btn-line" onClick={()=>go({name:"instructions"})}>{t.authorInstr}</button>
-        <a className="mail" href="mailto:smotra@polj.edu.rs">✉ smotra@polj.edu.rs</a>
-      </div>
-    </div>
-    <div className="hero-photo">
-      <div className="ph-imgwrap">
-        <img src={WHEAT} alt="Wheat field, Novi Sad" />
-        <div className="ph-cap"><div className="c1">Novi Sad</div><div className="c2">Golden Jubilee</div></div>
-      </div>
-      <div className="float-deadline">
-        <div className="fl">{t.deadline}</div>
-        <div className="fd-row"><span className="fd-n">{t.dlReg} <span className="ext-tag">Extended</span></span><span className="fv">10.10.2026.</span></div>
-        <div className="fd-row"><span className="fd-n">{t.dlPaper}</span><span className="fv">10.11.2026.</span></div>
-      </div>
-    </div>
-  </div></section>);
-}
-
-function Stats({lang}){
-  const t=T[lang]; const s=[["50",t.statYears],["3000+",t.statPapers],["20+",t.statCountries]];
-  return <div className="stats"><div className="wrap">{s.map(([n,l])=>(<div className="stat" key={l}><div className="n serif">{n}</div><div className="l">{l}</div></div>))}</div></div>;
-}
-
-function Areas({go,lang,conf}){
-  const t=T[lang]; const areas=conf?.areas||[];
-  return (<section className="block"><div className="wrap">
-    <div className="sec-head head-row"><div><div className="eyebrow">— {t.areasEyebrow}</div><h2 className="serif">{t.areasTitle}</h2></div><div className="side">{t.areasSide}</div></div>
-    <div className="areas">{areas.map((a,i)=>(<div className="area" key={a}><div><span className="num">{String(i+1).padStart(2,"0")}</span><div className="nm serif">{areaLabel(a,lang)}</div></div></div>))}</div>
-  </div></section>);
-}
-
-
-
-function ProcCard({p}){
-  const cover = p.image_url
-    ? <div className="thumb" style={{backgroundImage:`url(${API+p.image_url})`}}><span className="cat">{p.year||""}</span></div>
-    : <div className="pcover">
-        <div className="pm"><WheatMark color="#e7c34a" /></div>
-        {p.year && <div className="py">{p.year}</div>}
-        <div className="pl">Proceedings</div>
-      </div>;
-  const inner=<div className="work" style={{cursor:p.pdf_url?"pointer":"default"}}>
-    {cover}
-    <div className="wbody"><div className="wt serif">{p.title||("Proceedings "+(p.year||""))}</div>
-      <div className="wm">{p.extra?p.extra+" · ":""}{p.pdf_url && <span className="open-pdf">Open PDF ↗</span>}</div></div>
-  </div>;
-  return p.pdf_url ? <a href={API+p.pdf_url} target="_blank" rel="noreferrer" style={{display:"block"}}>{inner}</a> : inner;
-}
-
-function ProcSection({go,lang,limit}){
-  const t=T[lang];
-  const [items,setItems]=useState(null);
-  useEffect(()=>{fetchContent("proceedings").then(setItems);},[]);
-  const list=items||[];
-  const shown=limit?list.slice(0,3):list;
-  if(limit && list.length===0) return null;
-  return (<section className="block" style={{paddingTop:limit?0:20}}><div className="wrap">
-    {limit && <div className="sec-head head-row">
-      <div><div className="eyebrow">— {t.procTitle}</div><h2 className="serif" style={{marginTop:10}}>{t.procTitle}</h2></div>
-      <button className="link-all" onClick={()=>go({name:"proceedings"})}>{t.viewAll} →</button>
-    </div>}
-    <div className="works" style={limit?{gridTemplateColumns:"repeat(3,1fr)"}:{}}>
-      {shown.map(p=><ProcCard key={p.id} p={p} />)}
-    </div>
-    {!limit && list.length===0 && <div className="empty">{t.procEmpty}</div>}
-  </div></section>);
-}
-
-function ProceedingsPage({go,lang}){
-  const t=T[lang];
-  return <section className="page"><div className="wrap">
-    <div className="eyebrow">— {t.nav.proceedings}</div><h1 className="serif">{t.procTitle}</h1>
-    <p className="intro">{t.procSub}</p>
-    <ProcSection go={go} lang={lang} limit={false} />
-  </div></section>;
-}
-
-function CTA({go,lang}){
-  const t=T[lang];
-  return (<section className="cta"><div className="wrap"><div className="cta-box"><div className="cta-grid">
-    <div><div className="eyebrow gold">{t.joinEyebrow}</div>
-      <div className="cta-deadlines">
-        <h2 className="serif">{t.registerBefore}<span className="date">10.10.2026. <span className="ext-tag ext-cta">Extended</span></span></h2>
-        <div className="cta-sep"></div>
-        <h2 className="serif">{t.paperBefore}<span className="date">10.11.2026.</span></h2>
-      </div>
-      <p>{t.joinTail}</p></div>
-    <div className="cta-actions"><a className="btn btn-gold" href="https://forms.gle/aBic6qB4Xnpw4Ct69" target="_blank" rel="noreferrer">{t.regForm} ↗</a><a className="btn btn-out" href="mailto:smotra@polj.edu.rs">{t.sendPaper} ✉</a></div>
-  </div></div></div></section>);
-}
-
-function Home({go,lang,conf}){
-  return <div><Hero go={go} lang={lang} /><Stats lang={lang} /><Areas go={go} lang={lang} conf={conf} /><ProcSection go={go} lang={lang} limit={true} /><CTA go={go} lang={lang} /></div>;
-}
-
-function About({lang}){
-  const t=T[lang];
-  return <section className="page"><div className="wrap"><div className="about-grid">
-    <div>
-      <div className="eyebrow">— {t.aboutEyebrow}</div>
-      <h1 className="about-title serif"><em>{t.aboutTitleEm}</em>{t.aboutTitleRest}</h1>
-      <img className="about-photo" src="/media/gallery_2024_12.jpg" alt="Conference audience, Faculty of Agriculture" />
-      <div className="card" style={{marginTop:22,display:"flex",gap:18,alignItems:"center"}}>
-        <img src="/media/logo-faculty.png" alt="Poljoprivredni fakultet, Univerzitet u Novom Sadu" style={{height:74,width:"auto",flexShrink:0}} />
-        <div>
-          <div className="eyebrow" style={{marginBottom:10}}>{t.inMemoriam}</div>
-          <p style={{color:"var(--muted)",fontSize:".95rem"}}>{t.inMemText1}<b style={{color:"var(--pine)"}}>{t.drezgic}</b>{t.inMemText2}</p>
-        </div>
-      </div>
-    </div>
-    <div>
-      <p className="quote">{t.aboutQuote}</p>
-      <p className="about-p">{t.aboutP1}</p>
-      <p className="about-p">{t.aboutP2a}<b style={{color:"var(--pine)"}}>{t.aboutP2b}</b>{t.aboutP2c}<i>{t.aboutP2d}</i>{t.aboutP2e}</p>
-      <h2 className="hist-h serif">{t.milestones}</h2>
-      <div className="timeline">
-        <div className="tl-item"><div className="tl-year serif">1981</div><div className="tl-desc">{t.ms1981}</div></div>
-        <div className="tl-item"><div className="tl-year serif">2009</div><div className="tl-desc">{t.ms2009}</div></div>
-        <div className="tl-item"><div className="tl-year serif">2026</div><div className="tl-desc">{t.ms2026}</div></div>
-      </div>
-    </div>
-  </div></div></section>;
-}
-
-function Instructions({go,lang}){
-  const t=T[lang];
-  const [tpls,setTpls]=useState([]);
-  useEffect(()=>{fetchTemplates().then(setTpls);},[]);
-  return <section className="page"><div className="wrap">
-    <div className="eyebrow">— {t.instrEyebrow}</div>
-    <h1 className="serif" style={{maxWidth:760}}>{t.instrTitle}</h1>
-    <div className="instr-grid" style={{marginTop:40}}>
-      <aside className="quick">
-        <div className="qh">{t.quickActions}</div>
-        <a className="dark-btn" href={GFORM} target="_blank" rel="noreferrer" style={{textDecoration:"none"}}>{t.regBtn} <span>→</span></a>
-        <div className="qmeta"><p>{t.regDeadline}</p><p>{t.paperDeadline}</p><p><b>{t.papersEmail}</b></p><p><a href="mailto:smotra@polj.edu.rs" style={{color:"var(--pine)",textDecoration:"underline"}}>smotra@polj.edu.rs</a></p></div>
-        <div className="dlrow">{tpls.map(tp=>(<a key={tp.name} className="btn btn-line btn-sm" href={API+tp.url}>⬇ {tp.name.includes("Template")?t.tplBtn:t.instrBtn}</a>))}</div>
-      </aside>
-      <div>
-        <h3 className="instr-h serif">{t.fmtHeading}</h3>
-        <ul className="instr-list">{t.fmt.map((x,i)=><li key={i}>{x}</li>)}</ul>
-        <h3 className="instr-h serif">{t.structHeading}</h3>
-        <div className="subcards">{t.struct.map(([h,d])=>(<div className="subcard" key={h}><h4>{h}</h4><p>{d}</p></div>))}</div>
-        <h3 className="instr-h serif">{t.tablesHeading}</h3>
-        <ul className="instr-list">{t.tables.map((x,i)=><li key={i}>{x}</li>)}</ul>
-        <h3 className="instr-h serif">{t.citingHeading}</h3>
-        <ul className="instr-list">{t.citing.map((x,i)=><li key={i}>{x}</li>)}</ul>
-        <div className="callout"><b>{t.importantB}</b>{t.importantT}</div>
-      </div>
-    </div>
-  </div></section>;
-}
-
-
-function Gallery({lang}){
-  const t=T[lang];
-  const [photos,setPhotos]=useState(null);
-  const [idx,setIdx]=useState(-1);
-  useEffect(()=>{fetchContent("photo").then(setPhotos);},[]);
-  const list=photos||[];
-  const years=[...new Set(list.map(p=>p.year||"—"))].sort().reverse();
-  const flat=[]; years.forEach(y=>list.filter(p=>(p.year||"—")===y).forEach(p=>flat.push(p)));
-  const close=()=>setIdx(-1);
-  const prev=()=>setIdx(i=>(i-1+flat.length)%flat.length);
-  const next=()=>setIdx(i=>(i+1)%flat.length);
-  useEffect(()=>{
-    if(idx<0) return;
-    const onKey=(e)=>{ if(e.key==="Escape")close(); else if(e.key==="ArrowLeft")prev(); else if(e.key==="ArrowRight")next(); };
-    document.addEventListener("keydown",onKey);
-    return ()=>document.removeEventListener("keydown",onKey);
-  },[idx,flat.length]);
-  let tsx=0;
-  const onTS=(e)=>{tsx=e.changedTouches[0].clientX;};
-  const onTE=(e)=>{const dx=e.changedTouches[0].clientX-tsx; if(Math.abs(dx)>40){ dx>0?prev():next(); }};
-  return <section className="page"><div className="wrap">
-    <div className="eyebrow">— {t.nav.gallery}</div><h1 className="serif">{t.galleryTitle}</h1>
-    <p className="intro">{t.gallerySub}</p>
-    {!photos ? <p style={{color:"var(--muted)"}}>…</p> :
-     list.length===0 ? <div className="empty">{t.galEmpty}</div> :
-     years.map(y=>{
-       const ph=list.filter(p=>(p.year||"—")===y);
-       return <div className="g-group" key={y}>
-         <div className="g-year">{y} <span className="g-count">{ph.length} {t.photosWord}</span></div>
-         <div className="g-grid">
-           {ph.map(p=><button key={p.id} className="gph" onClick={()=>setIdx(flat.findIndex(x=>x.id===p.id))}
-             style={p.image_url?{backgroundImage:`url(${API+p.image_url})`}:{}} title={p.extra||("SMOTRA "+y)} aria-label={"Open photo "+y}></button>)}
-         </div>
-       </div>;
-     })}
-    {idx>=0 && flat[idx] && <div className="lb-ov" onClick={close} onTouchStart={onTS} onTouchEnd={onTE}>
-      <button className="lb-x" onClick={close} aria-label="Close">✕</button>
-      <button className="lb-nav lb-prev" onClick={(e)=>{e.stopPropagation();prev();}} aria-label="Previous">‹</button>
-      <img className="lb-img" src={API+flat[idx].image_url} alt="" onClick={(e)=>e.stopPropagation()} />
-      <button className="lb-nav lb-next" onClick={(e)=>{e.stopPropagation();next();}} aria-label="Next">›</button>
-      <div className="lb-count">{idx+1} / {flat.length}</div>
-    </div>}
-  </div></section>;
-}
-
-function Awards({lang}){
-  const t=T[lang];
-  const [aw,setAw]=useState(null);
-  useEffect(()=>{fetchContent("award").then(setAw);},[]);
-  const list=aw||[];
-  const years=[...new Set(list.map(a=>a.year||"—"))].sort().reverse();
-  const isPoster=k=>/poster/i.test(k||"");
-  const isOral=k=>/oral/i.test(k||"");
-  const Col=({label,items})=> items.length===0?null:
-    <div className="aw-col">
-      <div className="aw-kind">{label}</div>
-      {items.map(a=><div className="aw-item" key={a.id}>
-        <div className="aw-names">{a.authors}</div>
-        <div className="aw-title">{a.title}</div>
-        {(a.area||a.extra) && <div className="aw-note">{[a.area,a.extra].filter(Boolean).join(" — ")}</div>}
-      </div>)}
-    </div>;
-  return <section className="page"><div className="wrap">
-    <div className="eyebrow">— {t.nav.awards}</div><h1 className="serif">{t.awardsTitle}</h1>
-    <p className="intro">{t.awardsSub}</p>
-    {!aw ? <p style={{color:"var(--muted)"}}>…</p> :
-     list.length>0 ? years.map(y=>{
-       const ys=list.filter(a=>(a.year||"—")===y);
-       const oral=ys.filter(a=>isOral(a.kind)), poster=ys.filter(a=>isPoster(a.kind)), other=ys.filter(a=>!isOral(a.kind)&&!isPoster(a.kind));
-       return <div className="g-group" key={y}>
-         <div className="g-year">{y} <span className="g-count">{ys.length} {t.awWinners}</span></div>
-         <div className="aw-grid">
-           <Col label={oral.length>1?t.bestOralPl:t.bestOral} items={oral} />
-           <Col label={poster.length>1?t.bestPosterPl:t.bestPoster} items={poster} />
-           {other.length>0 && <Col label="Special awards" items={other} />}
-         </div>
-       </div>;})
-      : <div className="grid2"><div className="card"><div className="serif" style={{fontSize:"1.4rem",marginBottom:8}}>{t.bestOral}</div><p style={{color:"var(--muted)"}}>{t.awardDesc}</p></div><div className="card"><div className="serif" style={{fontSize:"1.4rem",marginBottom:8}}>{t.bestPoster}</div><p style={{color:"var(--muted)"}}>{t.awardDesc}</p></div></div>}
-  </div></section>;
-}
-
-function Contact({lang}){
-  const t=T[lang];
-  const MAP_Q="Poljoprivredni fakultet, Trg Dositeja Obradovića 8, 21000 Novi Sad";
-  return <section className="page"><div className="wrap">
-    <div className="eyebrow">— {t.nav.contact}</div><h1 className="serif">{t.contactTitle}</h1>
-    <p className="intro">{t.contactSub}</p>
-    <div className="grid2">
-      <div className="card"><div className="info-list">
-        <div className="r"><b>{t.lEmail}</b><span>smotra@polj.edu.rs</span></div>
-        <div className="r"><b>{t.lWebsite}</b><span>polj.uns.ac.rs</span></div>
-        <div className="r"><b>{t.lInstagram}</b><span>@student_conference_novisad</span></div>
-        <div className="r"><b>{t.lAddress}</b><span>{t.addressVal}</span></div>
-      </div></div>
-      <div className="card"><div className="serif" style={{fontSize:"1.4rem",marginBottom:10}}>{t.registerCard}</div><p style={{color:"var(--muted)",marginBottom:18}}>{t.registerText}</p><a className="btn btn-gold" href="https://forms.gle/aBic6qB4Xnpw4Ct69" target="_blank" rel="noreferrer">{t.regForm} ↗</a></div>
-    </div>
-    <div className="card map-card" style={{marginTop:20,padding:0,overflow:"hidden"}}>
-      <iframe title="Faculty of Agriculture, Novi Sad" src={"https://maps.google.com/maps?q="+encodeURIComponent(MAP_Q)+"&z=16&ie=UTF8&output=embed"}
-        style={{width:"100%",height:420,border:0,display:"block"}} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"></iframe>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",padding:"16px 22px"}}>
-        <div><b style={{color:"var(--pine)"}}>📍 {t.facultyName}</b><br/><span style={{color:"var(--muted)",fontSize:".9rem"}}>{t.addressVal}</span></div>
-        <a className="btn btn-line btn-sm" href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(MAP_Q)} target="_blank" rel="noreferrer">{t.openMaps} ↗</a>
-      </div>
-    </div>
-  </div></section>;
-}
-
-
-/* ---------------- ADMIN ---------------- */
-const KIND_OPTS={award:["Best poster","Best oral presentation","Special award"],photo:[],proceedings:[]};
-
-function ContentManager({type,admin,conf}){
-  const [items,setItems]=useState(null);
-  const [form,setForm]=useState(null); // null=closed, else object (with id for edit)
-  const [file,setFile]=useState(null);
-  const [pdfFile,setPdfFile]=useState(null);
-  const [busy,setBusy]=useState(false);
-  const load=()=>fetch(API+"/api/content?type="+type).then(r=>r.json()).then(setItems).catch(()=>setItems([]));
-  useEffect(()=>{load();},[type]);
-  const blank={type,year:"",kind:KIND_OPTS[type][0]||"",title:"",authors:"",area:"",extra:""};
-  const openNew=()=>{setForm({...blank});setFile(null);setPdfFile(null);};
-  const openEdit=(it)=>{setForm({...it});setFile(null);setPdfFile(null);};
-  const save=async(e)=>{e.preventDefault();setBusy(true);
-    const fd=new FormData(); ["type","year","kind","title","authors","area","extra"].forEach(k=>fd.append(k,form[k]||""));
-    if(file) fd.append("file",file);
-    if(pdfFile) fd.append("pdf",pdfFile);
-    const url=form.id?API+"/api/admin/content/"+form.id:API+"/api/admin/content";
-    const method=form.id?"PUT":"POST";
-    try{const r=await fetch(url,{method,headers:{"X-Admin-Password":admin},body:fd}); if(!r.ok) throw new Error("Save failed"); setForm(null);setFile(null);setPdfFile(null);load();}
-    catch(err){alert(err.message);} setBusy(false);};
-  const del=async(id)=>{if(!confirm("Delete this item?"))return; await fetch(API+"/api/admin/content/"+id,{method:"DELETE",headers:{"X-Admin-Password":admin}}); load();};
-  const set=(k)=>(e)=>setForm({...form,[k]:e.target.value});
-  return <div>
-    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:18}}><button className="pill-cta" onClick={openNew}>+ Add new</button></div>
-    {form && <form className="adm-form" onSubmit={save}>
-      <div className="row2">
-        <div className="field"><label>Year</label><input value={form.year} onChange={set("year")} placeholder="2026" /></div>
-        {KIND_OPTS[type].length>0 && <div className="field"><label>Type</label><select value={form.kind} onChange={set("kind")}>{KIND_OPTS[type].map(k=><option key={k}>{k}</option>)}</select></div>}
-      </div>
-      <div className="field"><label>Title</label><input value={form.title} onChange={set("title")} placeholder="Title" required /></div>
-      {type!=="photo" && <div className="field"><label>Authors</label><input value={form.authors} onChange={set("authors")} placeholder="Surname N., Surname N." /></div>}
-      {type!=="photo" && <div className="field"><label>Scientific area</label><select value={form.area} onChange={set("area")}><option value="">—</option>{(conf?.areas||[]).map(a=><option key={a}>{a}</option>)}</select></div>}
-      <div className="field"><label>{type==="award"?"Note (e.g. 1st place)":type==="photo"?"Caption":"Note"}</label><input value={form.extra} onChange={set("extra")} /></div>
-      <div className="field"><label>Image {type==="photo"?"":"(optional cover image)"}</label><input type="file" accept="image/*" onChange={(e)=>setFile(e.target.files[0]||null)} /></div>
-      {type==="proceedings" && <div className="field"><label>PDF (the proceedings book)</label><input type="file" accept="application/pdf" onChange={(e)=>setPdfFile(e.target.files[0]||null)} />{form.pdf_url && !pdfFile && <div className="hint" style={{marginTop:6}}>📄 PDF already attached — choose a file only to replace it.</div>}</div>}
-      <div style={{display:"flex",gap:12}}><button className="btn btn-dark btn-sm" type="submit" disabled={busy}>{busy?"Saving…":(form.id?"Update":"Add")}</button><button type="button" className="btn btn-line btn-sm" onClick={()=>setForm(null)}>Cancel</button></div>
-    </form>}
-    {!items ? <p style={{color:"var(--muted)"}}>Loading…</p> : items.length===0 ? <div className="empty">No items yet. Use “Add new”.</div> :
-      <div className="adm-cards">{items.map(it=>(<div className="adm-card" key={it.id}>
-        {type==="photo" && <div className="adm-thumb" style={it.image_url?{backgroundImage:`url(${API+it.image_url})`}:{}}></div>}
-        <div className="lbl">{[it.year,it.kind].filter(Boolean).join(" · ")||type}</div>
-        <div className="t serif">{it.title}</div>
-        {it.authors && <div className="a">{it.authors}</div>}
-        {(it.area||it.extra) && <div className="ar">{[it.area,it.extra].filter(Boolean).join(" — ")}</div>}
-        {it.pdf_url && <div className="ar">📄 PDF attached</div>}
-        <div className="acts"><button className="ed" onClick={()=>openEdit(it)}>✎ Edit</button><button className="del" onClick={()=>del(it.id)}>🗑 Delete</button></div>
-      </div>))}</div>}
-  </div>;
-}
-
-
-function Admin({admin,setAdmin,conf}){
-  const [pw,setPw]=useState(""); const [err,setErr]=useState(""); const [tab,setTab]=useState("proceedings");
-  const login=async(e)=>{e.preventDefault();setErr("");
-    let r;
-    try{ r=await fetch(API+"/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})}); }
-    catch(netErr){ setErr("Cannot reach the server. Start the backend (uvicorn main:app) and open the site at http://localhost:8000 — not by double-clicking the file."); return; }
-    if(r.status===401){ setErr("Invalid admin password."); return; }
-    if(!r.ok){ setErr("Login failed (server error "+r.status+")."); return; }
-    setAdmin(pw);
-  };
-  const fileMode = (typeof window!=="undefined" && window.location && window.location.protocol==="file:");
-  if(!admin) return <section className="page"><div className="wrap">
-    <div className="eyebrow">— Administration</div><h1 className="serif">Admin login</h1>
-    <p className="intro">Enter the admin password to manage proceedings, photos and awards.</p>
-    {fileMode && <div className="notice err" style={{marginBottom:20,maxWidth:620}}>You opened this page as a local file. The admin needs the backend running. Start it with <b>uvicorn main:app</b> and open <b>http://localhost:8000</b>.</div>}
-    <form className="login-box" onSubmit={login}>
-      {err && <div className="notice err" style={{marginBottom:16}}>{err}</div>}
-      <div className="field"><label>Password</label><input type="password" value={pw} onChange={(e)=>setPw(e.target.value)} placeholder="••••••••" autoFocus /></div>
-      <button className="btn btn-dark" type="submit" style={{marginTop:16}}>Log in</button>
-      <p style={{color:"var(--muted)",fontSize:".82rem",marginTop:14}}>Default password: smotra2026 (change via ADMIN_PASSWORD env var).</p>
-    </form>
-  </div></section>;
-  const tabs=[["proceedings","Proceedings"],["photo","Photos"],["award","Awards"],["instagram","Instagram"]];
-  return <section className="page"><div className="wrap">
-    <div className="adm-head">
-      <div><div className="eyebrow">— Administration</div><h1 className="serif" style={{marginTop:8}}>admin@smotra.rs</h1></div>
-      <div className="adm-tabs">{tabs.map(([k,l])=><button key={k} className={tab===k?"on":""} onClick={()=>setTab(k)}>{l}</button>)}</div>
-    </div>
-    {(tab==="photo"||tab==="award"||tab==="proceedings") && <ContentManager type={tab} admin={admin} conf={conf} />}
-    {tab==="instagram" && <div className="empty">Instagram feed — follow @student_conference_novisad. (Feed integration can be added later.)</div>}
-  </div></section>;
-}
-
-function Footer({lang}){
-  const t=T[lang];
-  return <footer><div className="wrap"><div className="fgrid">
-    <div>
-      <div className="foot-logos">
-        <img src="/media/logo-conference.png" alt="Student Conference Novi Sad" />
-        <img src="/media/logo-faculty.png" alt="Poljoprivredni fakultet, Univerzitet u Novom Sadu" />
-      </div>
-      <p className="addr">{t.footOrg}</p>
-      <p className="addr" style={{marginTop:6}}>{t.footAddr}</p>
-    </div>
-    <div className="fcol"><h4>{t.contactWord}</h4><p>smotra@polj.edu.rs</p><p>polj.uns.ac.rs</p><p>@student_conference_novisad</p></div>
-    <div className="fcol"><h4>{t.deadlines}</h4><p>{t.footReg}</p><p>{t.footPaper}</p><p>{t.footDates}</p></div>
-  </div><div className="copy">© 2026 Student Conference — {t.rights}</div></div></footer>;
-}
-
-const ROUTES=["home","about","instructions","proceedings","gallery","awards","contact","admin"];
-function routeFromHash(){
-  const h=(typeof window!=="undefined"&&window.location.hash?window.location.hash:"#home").replace("#","");
-  return {name:ROUTES.includes(h)?h:"home"};
-}
-function App(){
-  const [route,setRoute]=useState(routeFromHash);
-  const lang="en";
-  const [conf,setConf]=useState(null);
-  const [admin,setAdmin]=useState(null);
-  useEffect(()=>{fetch(API+"/api/conferences").then(r=>r.json()).then(l=>{const c=(l||[]).find(x=>x.status==="open")||(l||[])[0];setConf(c&&c.areas&&c.areas.length?c:FALLBACK_CONF);}).catch(()=>setConf(FALLBACK_CONF));},[]);
-  useEffect(()=>{
-    const onHash=()=>{setRoute(routeFromHash());window.scrollTo(0,0);};
-    window.addEventListener("hashchange",onHash);
-    return ()=>window.removeEventListener("hashchange",onHash);
-  },[]);
-  const go=(r)=>{
-    setRoute(r);
-    if(typeof window!=="undefined" && window.location.hash!=="#"+r.name){ window.location.hash=r.name; }
-    window.scrollTo(0,0);
-  };
-  const logout=()=>{setAdmin(null);go({name:"home"});};
-  return <div>
-    <Nav route={route} go={go} lang={lang} admin={admin} logout={logout} />
-    {route.name==="home" && <Home go={go} lang={lang} conf={conf} />}
-    {route.name==="about" && <About lang={lang} />}
-    {route.name==="instructions" && <Instructions go={go} lang={lang} />}
-    {route.name==="proceedings" && <ProceedingsPage go={go} lang={lang} />}
-    {route.name==="gallery" && <Gallery lang={lang} />}
-    {route.name==="awards" && <Awards lang={lang} />}
-    {route.name==="contact" && <Contact lang={lang} />}
-    {route.name==="admin" && <Admin admin={admin} setAdmin={setAdmin} conf={conf} />}
-    <Footer lang={lang} />
-  </div>;
-}
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+<noscript><p style="padding:40px;text-align:center">Please enable JavaScript to view this site. Contact: smotra@polj.edu.rs</p></noscript>
+<script>
+!function(){const{useState:e,useEffect:a}=React,t={no:"51",year:"2027",dates:""},n="undefined"!=typeof window&&/(\.vercel\.app|\.uns\.ac\.rs|\.polj\.edu\.rs)$/.test(window.location.hostname||""),c="https://www.instagram.com/student_conference_novisad/",l=e=>(e.image_url||"").replace(/^\/media\/gallery_/,"/media/thumb_"),r="",s="/media/hero.jpg",i={id:1,areas:["Plant production and precision agriculture","Landscape architecture","Fruit growing and horticulture","Plant protection","Animal science","Food quality and safety","Agricultural engineering","Water management","Agricultural economics","Veterinary medicine","Biotechnology"],status:"open"},o=e=>fetch(e).then(e=>{if(!e.ok)throw 0;return e.json()}),m=(e,a)=>{const t=()=>o("/data/"+a+".json").catch(()=>[]);return n?t():o(r+e).catch(t)},d=e=>m("/api/content?type="+e,e),u={en:{nav:{home:"Home",about:"About",instructions:"Instructions",proceedings:"Proceedings",gallery:"Gallery",awards:"Awards",contact:"Contact"},submit:"Registration",badge:"Golden Jubilee — 50 Years",fifty:"Conference for Students",leadTail:"of Agriculture & Veterinary Medicine — with international participation",deadline:"Deadlines",dlReg:"Registration",dlPaper:"Full paper",submitPaper:"Registration",sendPaper:"Send paper by e-mail",authorInstr:"Author instructions",statYears:"Years",statPapers:"Published papers",statCountries:"Participating countries",areasEyebrow:"Scientific areas",areasTitle:"Fifty years of research tradition",areasSide:"Interdisciplinary exchange between young researchers.",procTitle:"Proceedings books",procSub:"Full conference proceedings by year.",procEmpty:"Proceedings will be added by the organizers.",viewAll:"View all",joinEyebrow:"Join us — 2026",registerBefore:"Register before",paperBefore:"Send full paper before",joinTail:"with international participation. Interdisciplinary exchange between young researchers.",regForm:"Google registration form",contactWord:"Contact",deadlines:"Deadlines",footOrg:"Organized by the Faculty of Agriculture, University of Novi Sad",footAddr:"Faculty of Agriculture, University of Novi Sad — Trg Dositeja Obradovića 8, 21000 Novi Sad, Serbia.",footReg:"Registration deadline (extended): 10.10.2026",footPaper:"Full paper submission: 10.11.2026",footDates:"Conference: November 18–19, 2026",rights:"All rights reserved.",aboutEyebrow:"About the conference",aboutTitleEm:"50",aboutTitleRest:" years of student science.",aboutQuote:"“As the host and organizer of the Conference, the University of Novi Sad, Faculty of Agriculture has a special honor and pleasure to wish a warm welcome to all participants.”",aboutP1:"The first Conference for students of agriculture and veterinary medicine with international participation was held in Novi Sad. To the present date, many papers from national and international authors have been presented — from Hungary (Gödöllő, Debrecen), Germany (Kassel), Slovakia (Nitra), Poland (Wrocław, Warsaw), Romania (Timișoara, Cluj, Bucharest, Sibiu), Bulgaria (Plovdiv), Russia (Moscow, Kemerovo), North Macedonia (Skopje, Bitola), Bosnia and Herzegovina (Sarajevo, Banja Luka) and Croatia (Zagreb).",aboutP2a:"Since 2009, papers presented at the Conference are published in a special publication — the ",aboutP2b:"Proceedings of the Conference",aboutP2c:" — where all published papers have all elements of the original scientific paper. Students and mentors who wish to benefit more from the Conference are encouraged to publish their papers in the journal ",aboutP2d:"Contemporary Agriculture",aboutP2e:", published by the University of Novi Sad, Faculty of Agriculture.",milestones:"Milestones",ms1981:"The Faculty Council decides that the Conference is held in memory of academician Dr Petar Drezgić, whose name the Conference prizes bear.",ms2009:"Papers presented at the Conference begin to be published in the official Proceedings, with all elements of the original scientific paper.",ms2026:"Golden Jubilee — the 50th Conference, November 18–19, Novi Sad.",inMemoriam:"In memoriam",inMemText1:"By decision of the Council of the University of Novi Sad, Faculty of Agriculture, made at its fourth meeting on 18 February 1981, the Conference is held in the memory of academician ",drezgic:"Dr Petar Drezgić",inMemText2:", professor — and the prizes awarded at the Conference bear his name.",instrEyebrow:"Author instructions",instrTitle:"How to prepare and submit your paper",quickActions:"Quick actions",regBtn:"Registration",regDeadline:"Registration deadline (extended): 10.10.2026",paperDeadline:"Full paper submission: 10.11.2026",papersEmail:"Papers are submitted by e-mail:",tplBtn:"Template (.docx)",instrBtn:"Instructions",fmtHeading:"Formatting & length",fmt:["Max 6 pages A4 (portrait), single spacing, including tables and figures.","Margins: 2.54 cm on all sides.","Font: Times New Roman, 10 pt, justified, first-line indent 0.6 cm. No pagination."],structHeading:"Structure of the paper",struct:[["Title","Uppercase, bold, 11 pt, centered — placed on the 5th line below the top margin."],["Author(s) & Mentor","Bold, 10 pt, centered. Followed by affiliation (University, Faculty, Department, Country) in small caps."],["Summary","Italic, 10 pt, justified, up to 500 characters — objective, method, results, conclusion."],["Keywords","3–6 words, italic, 10 pt."],["Chapters","INTRODUCTION · MATERIAL AND METHODS · RESULTS AND DISCUSSION · CONCLUSION"],["References","Sorted alphabetically by first author's surname, no numbering, 9 pt."]],tablesHeading:"Tables, figures & equations",tables:["Tables: minimum horizontal lines, 9 pt, placed in the text. Caption ABOVE the table.","Figures: TIF/JPG at 300 dpi, or vector CDR/AI. Caption BELOW the figure.","Equations: use MS Word Equation Editor, no screenshots. Center and number as (1)."],citingHeading:"Citing references",citing:["In text — more than two authors: (Pejić et al., 2013)","In text — two authors: (Stančić and Šahinović, 1995)","References sorted alphabetically by first author's surname, 9 pt."],importantB:"Important.",importantT:" Papers not prepared according to these instructions will not be considered for publishing. The text will not be proof-read — please ensure grammatical correctness.",galleryTitle:"Gallery",gallerySub:"Moments from the conference, year by year.",photosWord:"photos",galEmpty:"Photos will be added by the organizers.",awardsTitle:"Awards",awardsSub:"The best oral presentations and posters receive awards bearing the name of academician Dr Petar Drezgić.",awWinners:"winners",bestOral:"Best oral presentation",bestPoster:"Best poster",bestOralPl:"Best oral presentations",bestPosterPl:"Best posters",awardDesc:"Winners will be announced after the conference.",contactTitle:"Get in touch",contactSub:"For any questions about registration, papers or the programme.",lEmail:"Email",lWebsite:"Website",lInstagram:"Instagram",lAddress:"Address",addressVal:"Trg Dositeja Obradovića 8, 21000 Novi Sad, Serbia",registerCard:"Register",registerText:"Registration deadline extended to 10.10.2026.",facultyName:"Faculty of Agriculture, University of Novi Sad",openMaps:"Open in Google Maps"}};function p({color:e}){const a=e||"#12403a";return React.createElement("svg",{viewBox:"0 0 24 24",width:"22",height:"22","aria-hidden":"true"},React.createElement("g",{transform:"rotate(32 12 12)",fill:a},React.createElement("path",{d:"M12 2.6c1.7 1.5 1.7 3.9 0 5.4-1.7-1.5-1.7-3.9 0-5.4z"}),React.createElement("path",{d:"M11.4 10.4C9.4 10.2 7.9 9 7.2 7c2 .2 3.5 1.4 4.2 3.4z"}),React.createElement("path",{d:"M12.6 10.4c2-.2 3.5-1.4 4.2-3.4-2 .2-3.5 1.4-4.2 3.4z"}),React.createElement("path",{d:"M11.4 14.4C9.4 14.2 7.9 13 7.2 11c2 .2 3.5 1.4 4.2 3.4z"}),React.createElement("path",{d:"M12.6 14.4c2-.2 3.5-1.4 4.2-3.4-2 .2-3.5 1.4-4.2 3.4z"}),React.createElement("path",{d:"M11.4 18.4C9.4 18.2 7.9 17 7.2 15c2 .2 3.5 1.4 4.2 3.4z"}),React.createElement("path",{d:"M12.6 18.4c2-.2 3.5-1.4 4.2-3.4-2 .2-3.5 1.4-4.2 3.4z"}),React.createElement("rect",{x:"11.55",y:"9",width:"0.9",height:"12.4",rx:"0.45"})))}function E({route:a,go:t,lang:c,admin:l,logout:r}){const s=u[c],[i,o]=e(!1),m=[["home",s.nav.home],["about",s.nav.about],["instructions",s.nav.instructions],["proceedings",s.nav.proceedings],["gallery",s.nav.gallery],["awards",s.nav.awards],["contact",s.nav.contact]],d=e=>{o(!1),t({name:e})};return React.createElement("header",{className:"nav",style:{position:"sticky"}},React.createElement("div",{className:"wrap nav-in"},React.createElement("div",{className:"brand",role:"link",tabIndex:0,"aria-label":"Home",onClick:()=>d("home"),onKeyDown:e=>{"Enter"===e.key&&d("home")}},React.createElement("img",{className:"brand-logo",src:"/media/logo-conference.png",alt:"Student Conference Novi Sad"}),React.createElement("span",{className:"brand-div"}),React.createElement("img",{className:"brand-logo brand-faculty",src:"/media/logo-faculty.png",alt:"Faculty of Agriculture, University of Novi Sad"})),React.createElement("nav",{className:"menu"},m.map(([e,t])=>React.createElement("button",{key:e,className:"link"+(a.name===e?" active":""),onClick:()=>d(e)},t)),!1,!1,!n&&React.createElement("button",{className:"admin-link"+("admin"===a.name?"":" dim"),onClick:()=>d("admin")},"Admin"),l&&React.createElement("button",{className:"admin-link dim",onClick:r},"Log out"),React.createElement("button",{className:"burger",onClick:()=>o(!i),"aria-label":"Menu","aria-expanded":i},i?"✕":"☰")),React.createElement("div",{className:"mmenu"+(i?" open":"")},m.map(([e,a])=>React.createElement("button",{key:e,onClick:()=>d(e)},a)),!1,!1,!n&&React.createElement("button",{onClick:()=>d("admin")},"Admin"),l&&React.createElement("button",{onClick:()=>{o(!1),r()}},"Log out"))))}function R({go:e}){const a=t;return React.createElement("section",{className:"hero"},React.createElement("div",{className:"wrap hero-grid"},React.createElement("div",null,React.createElement("span",{className:"badge"},"✦ Next edition — ",a.year),React.createElement("h1",null,React.createElement("span",{className:"fifty serif"},a.no,React.createElement("sup",null,"st")),React.createElement("span",{className:"big serif"},"Conference for Students")),React.createElement("p",{className:"lead"},u.en.leadTail),React.createElement("div",{className:"hero-meta serif"},a.dates||a.year," ",React.createElement("span",{className:"dot"},"·")," Faculty of Agriculture ",React.createElement("span",{className:"dot"},"·")," Novi Sad"),React.createElement("div",{className:"hero-actions"},React.createElement("a",{className:"btn btn-gold",href:"/media/proceedings_50th_2026.pdf",target:"_blank",rel:"noreferrer"},"2026 Proceedings ↗"),React.createElement("button",{className:"btn btn-dark",onClick:()=>e({name:"awards"})},"2026 Award winners"),React.createElement("a",{className:"mail",href:"mailto:smotra@polj.edu.rs"},"✉ smotra@polj.edu.rs"))),React.createElement("div",{className:"hero-photo"},React.createElement("div",{className:"ph-imgwrap"},React.createElement("img",{src:s,alt:"Wheat field, Novi Sad"}),React.createElement("div",{className:"ph-cap"},React.createElement("div",{className:"c1"},"Novi Sad"),React.createElement("div",{className:"c2"},"See you in ",a.year))),React.createElement("div",{className:"float-deadline"},React.createElement("div",{className:"fl"},"Dates & deadlines"),React.createElement("div",{className:"fv",style:{marginTop:4}},a.dates||"To be announced")))))}function g({go:e}){return React.createElement("section",{className:"block recap"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"sec-head head-row"},React.createElement("div",null,React.createElement("div",{className:"eyebrow"},"— 18–19 November 2026"),React.createElement("h2",{className:"serif"},"Thank you for the Golden Jubilee")),React.createElement("div",{className:"side"},"The 50th Conference is behind us. See the photos, the award winners and the Proceedings book.")),React.createElement("div",{className:"g-grid"},[["02","All participants of the 50th Conference"],["04","Audience in the amphitheatre"],["18","Reception"]].map(([a,t])=>React.createElement("button",{key:a,className:"gph","aria-label":"Open gallery: "+t,onClick:()=>e({name:"gallery"})},React.createElement("img",{src:"/media/thumb_2026_"+a+".jpg",alt:t,loading:"lazy"})))),React.createElement("div",{className:"recap-links"},React.createElement("button",{className:"btn btn-dark btn-sm",onClick:()=>e({name:"gallery"})},"Gallery"),React.createElement("button",{className:"btn btn-line btn-sm",onClick:()=>e({name:"awards"})},"Awards"),React.createElement("a",{className:"btn btn-line btn-sm",href:"/media/agenda.pdf",target:"_blank",rel:"noreferrer"},"2026 Agenda ↗"))))}function h(){return React.createElement("section",{className:"cta"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"cta-box"},React.createElement("div",{className:"cta-grid"},React.createElement("div",null,React.createElement("div",{className:"eyebrow gold"},"Join us — ",t.year),React.createElement("h2",{className:"serif",style:{margin:"16px 0"}},"The call for the ",t.no,"st Conference",React.createElement("span",{className:"date"},"will be published here.")),React.createElement("p",null,"Registration and paper submission will open once the dates are announced.")),React.createElement("div",{className:"cta-actions"},React.createElement("a",{className:"btn btn-gold",href:c,target:"_blank",rel:"noreferrer"},"Follow on Instagram ↗"),React.createElement("a",{className:"btn btn-out",href:"mailto:smotra@polj.edu.rs"},"Contact us ✉"))))))}function f({lang:e}){const a=u[e],t=[["50",a.statYears],["3000+",a.statPapers],["20+",a.statCountries]];return React.createElement("div",{className:"stats"},React.createElement("div",{className:"wrap"},t.map(([e,a])=>React.createElement("div",{className:"stat",key:a},React.createElement("div",{className:"n serif"},e),React.createElement("div",{className:"l"},a)))))}function b({go:e,lang:a,conf:t}){const n=u[a],c=t?.areas||[];return React.createElement("section",{className:"block"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"sec-head head-row"},React.createElement("div",null,React.createElement("div",{className:"eyebrow"},"— ",n.areasEyebrow),React.createElement("h2",{className:"serif"},n.areasTitle)),React.createElement("div",{className:"side"},n.areasSide)),React.createElement("div",{className:"areas"},c.map((e,a)=>React.createElement("div",{className:"area",key:e},React.createElement("div",null,React.createElement("span",{className:"num"},String(a+1).padStart(2,"0")),React.createElement("div",{className:"nm serif"},e)))))))}function v({p:e}){const a=e.image_url?React.createElement("div",{className:"thumb",style:{backgroundImage:`url(${r+e.image_url})`}},React.createElement("span",{className:"cat"},e.year||"")):React.createElement("div",{className:"pcover"},React.createElement("div",{className:"pm"},React.createElement(p,{color:"#e7c34a"})),e.year&&React.createElement("div",{className:"py"},e.year),React.createElement("div",{className:"pl"},"Proceedings")),t=React.createElement("div",{className:"work",style:{cursor:e.pdf_url?"pointer":"default"}},a,React.createElement("div",{className:"wbody"},React.createElement("div",{className:"wt serif"},e.title||"Proceedings "+(e.year||"")),React.createElement("div",{className:"wm"},e.extra?e.extra+" · ":"",e.pdf_url&&React.createElement("span",{className:"open-pdf"},"Open PDF ↗"))));return e.pdf_url?React.createElement("a",{href:r+e.pdf_url,target:"_blank",rel:"noreferrer",style:{display:"block"}},t):t}function N({go:t,lang:n,limit:c}){const l=u[n],[r,s]=e(null);a(()=>{d("proceedings").then(s)},[]);const i=r||[],o=c?i.slice(0,3):i;return c&&0===i.length?null:React.createElement("section",{className:"block",style:{paddingTop:c?0:20}},React.createElement("div",{className:"wrap"},c&&React.createElement("div",{className:"sec-head head-row"},React.createElement("div",null,React.createElement("div",{className:"eyebrow"},"— ",l.nav.proceedings),React.createElement("h2",{className:"serif",style:{marginTop:10}},l.procTitle)),React.createElement("button",{className:"link-all",onClick:()=>t({name:"proceedings"})},l.viewAll," →")),React.createElement("div",{className:"works"+(c?" three":"")},o.map(e=>React.createElement(v,{key:e.id,p:e}))),!c&&0===i.length&&React.createElement("div",{className:"empty"},l.procEmpty)))}function y({go:e,lang:a}){const t=u[a];return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"eyebrow"},"— ",t.nav.proceedings),React.createElement("h1",{className:"serif"},t.procTitle),React.createElement("p",{className:"intro"},t.procSub),React.createElement(N,{go:e,lang:a,limit:!1})))}function w({go:e,lang:a,conf:t}){return React.createElement("div",null,React.createElement(R,{go:e}),React.createElement(f,{lang:a}),React.createElement(g,{go:e}),React.createElement(N,{go:e,lang:a,limit:!0}),React.createElement(b,{go:e,lang:a,conf:t}),React.createElement(h,null))}function k({lang:e}){const a=u[e];return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"about-grid"},React.createElement("div",null,React.createElement("div",{className:"eyebrow"},"— ",a.aboutEyebrow),React.createElement("h1",{className:"about-title serif"},React.createElement("em",null,a.aboutTitleEm),a.aboutTitleRest),React.createElement("img",{className:"about-photo",src:"/media/gallery_2024_12.jpg",loading:"lazy",alt:"Conference audience, Faculty of Agriculture"}),React.createElement("div",{className:"card",style:{marginTop:22,display:"flex",gap:18,alignItems:"center"}},React.createElement("img",{src:"/media/logo-faculty.png",alt:"Poljoprivredni fakultet, Univerzitet u Novom Sadu",style:{height:74,width:"auto",flexShrink:0}}),React.createElement("div",null,React.createElement("div",{className:"eyebrow",style:{marginBottom:10}},a.inMemoriam),React.createElement("p",{style:{color:"var(--muted)",fontSize:".95rem"}},a.inMemText1,React.createElement("b",{style:{color:"var(--pine)"}},a.drezgic),a.inMemText2)))),React.createElement("div",null,React.createElement("p",{className:"quote"},a.aboutQuote),React.createElement("p",{className:"about-p"},a.aboutP1),React.createElement("p",{className:"about-p"},a.aboutP2a,React.createElement("b",{style:{color:"var(--pine)"}},a.aboutP2b),a.aboutP2c,React.createElement("i",null,a.aboutP2d),a.aboutP2e),React.createElement("h2",{className:"hist-h serif"},a.milestones),React.createElement("div",{className:"timeline"},React.createElement("div",{className:"tl-item"},React.createElement("div",{className:"tl-year serif"},"1981"),React.createElement("div",{className:"tl-desc"},a.ms1981)),React.createElement("div",{className:"tl-item"},React.createElement("div",{className:"tl-year serif"},"2009"),React.createElement("div",{className:"tl-desc"},a.ms2009)),React.createElement("div",{className:"tl-item"},React.createElement("div",{className:"tl-year serif"},"2026"),React.createElement("div",{className:"tl-desc"},a.ms2026)))))))}function C({go:n,lang:c}){const l=u[c],[s,i]=e([]);return a(()=>{m("/api/templates","templates").then(i)},[]),React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"eyebrow"},"— ",l.instrEyebrow),React.createElement("h1",{className:"serif",style:{maxWidth:760}},l.instrTitle),React.createElement("div",{className:"instr-grid",style:{marginTop:40}},React.createElement("aside",{className:"quick"},React.createElement("div",{className:"qh"},l.quickActions),!1,React.createElement("div",{className:"qmeta"},React.createElement("p",null,"Deadlines for ",t.year," will be announced."),React.createElement("p",null,React.createElement("b",null,l.papersEmail)),React.createElement("p",null,React.createElement("a",{href:"mailto:smotra@polj.edu.rs",style:{color:"var(--pine)",textDecoration:"underline"}},"smotra@polj.edu.rs"))),React.createElement("div",{className:"dlrow"},s.map(e=>React.createElement("a",{key:e.name,className:"btn btn-line btn-sm",href:encodeURI(r+e.url)},"⬇ ",e.name.includes("Template")?l.tplBtn:l.instrBtn)))),React.createElement("div",null,React.createElement("h3",{className:"instr-h serif"},l.fmtHeading),React.createElement("ul",{className:"instr-list"},l.fmt.map((e,a)=>React.createElement("li",{key:a},e))),React.createElement("h3",{className:"instr-h serif"},l.structHeading),React.createElement("div",{className:"subcards"},l.struct.map(([e,a])=>React.createElement("div",{className:"subcard",key:e},React.createElement("h4",null,e),React.createElement("p",null,a)))),React.createElement("h3",{className:"instr-h serif"},l.tablesHeading),React.createElement("ul",{className:"instr-list"},l.tables.map((e,a)=>React.createElement("li",{key:a},e))),React.createElement("h3",{className:"instr-h serif"},l.citingHeading),React.createElement("ul",{className:"instr-list"},l.citing.map((e,a)=>React.createElement("li",{key:a},e))),React.createElement("div",{className:"callout"},React.createElement("b",null,l.importantB),l.importantT)))))}function S({lang:t}){const n=u[t],[c,s]=e(null),[i,o]=e(-1);a(()=>{d("photo").then(s)},[]);const m=c||[],p=[...new Set(m.map(e=>e.year||"—"))].sort().reverse(),E=[];p.forEach(e=>m.filter(a=>(a.year||"—")===e).forEach(e=>E.push(e)));const R=()=>o(-1),g=()=>o(e=>(e-1+E.length)%E.length),h=()=>o(e=>(e+1)%E.length);a(()=>{if(i<0)return;const e=e=>{"Escape"===e.key?R():"ArrowLeft"===e.key?g():"ArrowRight"===e.key&&h()};return document.addEventListener("keydown",e),document.body.style.overflow="hidden",()=>{document.removeEventListener("keydown",e),document.body.style.overflow=""}},[i,E.length]);let f=0;return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"eyebrow"},"— ",n.nav.gallery),React.createElement("h1",{className:"serif"},n.galleryTitle),React.createElement("p",{className:"intro"},n.gallerySub),c?0===m.length?React.createElement("div",{className:"empty"},n.galEmpty):p.map(e=>{const a=m.filter(a=>(a.year||"—")===e);return React.createElement("div",{className:"g-group",key:e},React.createElement("div",{className:"g-year"},e," ",React.createElement("span",{className:"g-count"},a.length," ",n.photosWord)),React.createElement("div",{className:"g-grid"},a.map((a,t)=>React.createElement("button",{key:a.id,className:"gph",onClick:()=>o(E.findIndex(e=>e.id===a.id)),"aria-label":"Open photo "+(t+1)+", "+e},a.image_url&&React.createElement("img",{src:r+l(a),alt:a.extra||"Conference "+e,loading:"lazy",decoding:"async",onError:e=>{const t=r+a.image_url;e.target.src.endsWith(t)||(e.target.src=t)}})))))}):React.createElement("p",{style:{color:"var(--muted)"}},"…"),i>=0&&E[i]&&React.createElement("div",{className:"lb-ov",onClick:R,onTouchStart:e=>{f=e.changedTouches[0].clientX},onTouchEnd:e=>{const a=e.changedTouches[0].clientX-f;Math.abs(a)>40&&(a>0?g():h())}},React.createElement("button",{className:"lb-x",onClick:R,"aria-label":"Close"},"✕"),React.createElement("button",{className:"lb-nav lb-prev",onClick:e=>{e.stopPropagation(),g()},"aria-label":"Previous"},"‹"),React.createElement("img",{className:"lb-img",src:r+E[i].image_url,alt:E[i].extra||"Conference "+(E[i].year||""),onClick:e=>e.stopPropagation()}),React.createElement("button",{className:"lb-nav lb-next",onClick:e=>{e.stopPropagation(),h()},"aria-label":"Next"},"›"),React.createElement("div",{className:"lb-count"},i+1," / ",E.length))))}function T({lang:t}){const n=u[t],[c,l]=e(null);a(()=>{d("award").then(l)},[]);const r=c||[],s=[...new Set(r.map(e=>e.year||"—"))].sort().reverse(),i=e=>/poster/i.test(e||""),o=e=>/oral/i.test(e||""),m=({label:e,items:a})=>0===a.length?null:React.createElement("div",{className:"aw-col"},React.createElement("div",{className:"aw-kind"},e),a.map(e=>React.createElement("div",{className:"aw-item",key:e.id},React.createElement("div",{className:"aw-names"},e.authors),React.createElement("div",{className:"aw-title"},e.title),(e.area||e.extra)&&React.createElement("div",{className:"aw-note"},[e.area,e.extra].filter(Boolean).join(" — ")))));return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"eyebrow"},"— ",n.nav.awards),React.createElement("h1",{className:"serif"},n.awardsTitle),React.createElement("p",{className:"intro"},n.awardsSub),c?r.length>0?s.map(e=>{const a=r.filter(a=>(a.year||"—")===e),t=a.filter(e=>o(e.kind)),c=a.filter(e=>i(e.kind)),l=a.filter(e=>!o(e.kind)&&!i(e.kind));return React.createElement("div",{className:"g-group",key:e},React.createElement("div",{className:"g-year"},e," ",React.createElement("span",{className:"g-count"},a.length," ",n.awWinners)),React.createElement("div",{className:"aw-grid"},React.createElement(m,{label:t.length>1?n.bestOralPl:n.bestOral,items:t}),React.createElement(m,{label:c.length>1?n.bestPosterPl:n.bestPoster,items:c}),l.length>0&&React.createElement(m,{label:"Special awards",items:l})))}):React.createElement("div",{className:"grid2"},React.createElement("div",{className:"card"},React.createElement("div",{className:"serif",style:{fontSize:"1.4rem",marginBottom:8}},n.bestOral),React.createElement("p",{style:{color:"var(--muted)"}},n.awardDesc)),React.createElement("div",{className:"card"},React.createElement("div",{className:"serif",style:{fontSize:"1.4rem",marginBottom:8}},n.bestPoster),React.createElement("p",{style:{color:"var(--muted)"}},n.awardDesc))):React.createElement("p",{style:{color:"var(--muted)"}},"…")))}function P({lang:e}){const a=u[e],n="Poljoprivredni fakultet, Trg Dositeja Obradovića 8, 21000 Novi Sad";return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"eyebrow"},"— ",a.nav.contact),React.createElement("h1",{className:"serif"},a.contactTitle),React.createElement("p",{className:"intro"},a.contactSub),React.createElement("div",{className:"grid2"},React.createElement("div",{className:"card"},React.createElement("div",{className:"info-list"},React.createElement("div",{className:"r"},React.createElement("b",null,a.lEmail),React.createElement("a",{href:"mailto:smotra@polj.edu.rs"},"smotra@polj.edu.rs")),React.createElement("div",{className:"r"},React.createElement("b",null,a.lWebsite),React.createElement("a",{href:"https://polj.uns.ac.rs",target:"_blank",rel:"noreferrer"},"polj.uns.ac.rs")),React.createElement("div",{className:"r"},React.createElement("b",null,a.lInstagram),React.createElement("a",{href:c,target:"_blank",rel:"noreferrer"},"@student_conference_novisad")),React.createElement("div",{className:"r"},React.createElement("b",null,a.lAddress),React.createElement("span",null,a.addressVal)))),React.createElement("div",{className:"card"},React.createElement("div",{className:"serif",style:{fontSize:"1.4rem",marginBottom:10}},t.no,"st Conference — ",t.year),React.createElement("p",{style:{color:"var(--muted)",marginBottom:18}},"Registration is not open yet. Dates will be announced on this site and on Instagram."),React.createElement("a",{className:"btn btn-gold",href:c,target:"_blank",rel:"noreferrer"},"Follow on Instagram ↗"))),React.createElement("div",{className:"card map-card",style:{marginTop:20,padding:0,overflow:"hidden"}},React.createElement("iframe",{title:"Faculty of Agriculture, Novi Sad",src:"https://maps.google.com/maps?q="+encodeURIComponent(n)+"&z=16&ie=UTF8&output=embed",style:{width:"100%",height:420,border:0,display:"block"},loading:"lazy",allowFullScreen:!0,referrerPolicy:"no-referrer-when-downgrade"}),React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",padding:"16px 22px"}},React.createElement("div",null,React.createElement("b",{style:{color:"var(--pine)"}},"📍 ",a.facultyName),React.createElement("br",null),React.createElement("span",{style:{color:"var(--muted)",fontSize:".9rem"}},a.addressVal)),React.createElement("a",{className:"btn btn-line btn-sm",href:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n),target:"_blank",rel:"noreferrer"},a.openMaps," ↗")))))}const A={award:["Best poster","Best oral presentation","Special award"],photo:[],proceedings:[]};function x({type:t,admin:n,conf:c}){const[l,s]=e(null),[i,o]=e(null),[m,d]=e(null),[u,p]=e(null),[E,R]=e(!1),g=()=>fetch("/api/content?type="+t).then(e=>e.json()).then(s).catch(()=>s([]));a(()=>{g()},[t]);const h={type:t,year:"",kind:A[t][0]||"",title:"",authors:"",area:"",extra:""},f=e=>a=>o({...i,[e]:a.target.value});return React.createElement("div",null,React.createElement("div",{style:{display:"flex",justifyContent:"flex-end",marginBottom:18}},React.createElement("button",{className:"pill-cta",onClick:()=>{o({...h}),d(null),p(null)}},"+ Add new")),i&&React.createElement("form",{className:"adm-form",onSubmit:async e=>{e.preventDefault(),R(!0);const a=new FormData;["type","year","kind","title","authors","area","extra"].forEach(e=>a.append(e,i[e]||"")),m&&a.append("file",m),u&&a.append("pdf",u);const t=i.id?"/api/admin/content/"+i.id:"/api/admin/content",c=i.id?"PUT":"POST";try{if(!(await fetch(t,{method:c,headers:{"X-Admin-Password":n},body:a})).ok)throw new Error("Save failed");o(null),d(null),p(null),g()}catch(e){alert(e.message)}R(!1)}},React.createElement("div",{className:"row2"},React.createElement("div",{className:"field"},React.createElement("label",null,"Year"),React.createElement("input",{value:i.year,onChange:f("year"),placeholder:"2026"})),A[t].length>0&&React.createElement("div",{className:"field"},React.createElement("label",null,"Type"),React.createElement("select",{value:i.kind,onChange:f("kind")},A[t].map(e=>React.createElement("option",{key:e},e))))),React.createElement("div",{className:"field"},React.createElement("label",null,"Title"),React.createElement("input",{value:i.title,onChange:f("title"),placeholder:"Title",required:"photo"!==t})),"photo"!==t&&React.createElement("div",{className:"field"},React.createElement("label",null,"Authors"),React.createElement("input",{value:i.authors,onChange:f("authors"),placeholder:"Surname N., Surname N."})),"photo"!==t&&React.createElement("div",{className:"field"},React.createElement("label",null,"Scientific area"),React.createElement("select",{value:i.area,onChange:f("area")},React.createElement("option",{value:""},"—"),(c?.areas||[]).map(e=>React.createElement("option",{key:e},e)))),React.createElement("div",{className:"field"},React.createElement("label",null,"award"===t?"Note (e.g. 1st place)":"photo"===t?"Caption":"Note"),React.createElement("input",{value:i.extra,onChange:f("extra")})),React.createElement("div",{className:"field"},React.createElement("label",null,"Image ","photo"===t?"":"(optional cover image)"),React.createElement("input",{type:"file",accept:"image/*",onChange:e=>d(e.target.files[0]||null)})),"proceedings"===t&&React.createElement("div",{className:"field"},React.createElement("label",null,"PDF (the proceedings book)"),React.createElement("input",{type:"file",accept:"application/pdf",onChange:e=>p(e.target.files[0]||null)}),i.pdf_url&&!u&&React.createElement("div",{className:"hint",style:{marginTop:6}},"📄 PDF already attached — choose a file only to replace it.")),React.createElement("div",{style:{display:"flex",gap:12}},React.createElement("button",{className:"btn btn-dark btn-sm",type:"submit",disabled:E},E?"Saving…":i.id?"Update":"Add"),React.createElement("button",{type:"button",className:"btn btn-line btn-sm",onClick:()=>o(null)},"Cancel"))),l?0===l.length?React.createElement("div",{className:"empty"},"No items yet. Use “Add new”."):React.createElement("div",{className:"adm-cards"},l.map(e=>React.createElement("div",{className:"adm-card",key:e.id},"photo"===t&&React.createElement("div",{className:"adm-thumb",style:e.image_url?{backgroundImage:`url(${r+e.image_url})`}:{}}),React.createElement("div",{className:"lbl"},[e.year,e.kind].filter(Boolean).join(" · ")||t),React.createElement("div",{className:"t serif"},e.title),e.authors&&React.createElement("div",{className:"a"},e.authors),(e.area||e.extra)&&React.createElement("div",{className:"ar"},[e.area,e.extra].filter(Boolean).join(" — ")),e.pdf_url&&React.createElement("div",{className:"ar"},"📄 PDF attached"),React.createElement("div",{className:"acts"},React.createElement("button",{className:"ed",onClick:()=>(e=>{o({...e}),d(null),p(null)})(e)},"✎ Edit"),React.createElement("button",{className:"del",onClick:()=>(async e=>{if(confirm("Delete this item?")){try{if(!(await fetch("/api/admin/content/"+e,{method:"DELETE",headers:{"X-Admin-Password":n}})).ok)throw 0}catch(e){alert("Delete failed")}g()}})(e.id)},"🗑 Delete"))))):React.createElement("p",{style:{color:"var(--muted)"}},"Loading…"))}function D({admin:a,setAdmin:t,conf:n}){const[c,l]=e(""),[r,s]=e(""),[i,o]=e("proceedings"),m="undefined"!=typeof window&&window.location&&"file:"===window.location.protocol;if(!a)return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"eyebrow"},"— Administration"),React.createElement("h1",{className:"serif"},"Admin login"),React.createElement("p",{className:"intro"},"Enter the admin password to manage proceedings, photos and awards."),m&&React.createElement("div",{className:"notice err",style:{marginBottom:20,maxWidth:620}},"You opened this page as a local file. The admin needs the backend running. Start it with ",React.createElement("b",null,"uvicorn main:app")," and open ",React.createElement("b",null,"http://localhost:8000"),"."),React.createElement("form",{className:"login-box",onSubmit:async e=>{let a;e.preventDefault(),s("");try{a=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:c})})}catch(e){return void s("Cannot reach the server. Start the backend (uvicorn main:app) and open the site at http://localhost:8000 — not by double-clicking the file.")}401!==a.status?a.ok?t(c):s("Login failed (server error "+a.status+")."):s("Invalid admin password.")}},r&&React.createElement("div",{className:"notice err",style:{marginBottom:16}},r),React.createElement("div",{className:"field"},React.createElement("label",null,"Password"),React.createElement("input",{type:"password",value:c,onChange:e=>l(e.target.value),placeholder:"••••••••",autoFocus:!0})),React.createElement("button",{className:"btn btn-dark",type:"submit",style:{marginTop:16}},"Log in"))));return React.createElement("section",{className:"page"},React.createElement("div",{className:"wrap"},React.createElement("div",{className:"adm-head"},React.createElement("div",null,React.createElement("div",{className:"eyebrow"},"— Administration"),React.createElement("h1",{className:"serif",style:{marginTop:8}},"admin@smotra.rs")),React.createElement("div",{className:"adm-tabs"},[["proceedings","Proceedings"],["photo","Photos"],["award","Awards"],["instagram","Instagram"]].map(([e,a])=>React.createElement("button",{key:e,className:i===e?"on":"",onClick:()=>o(e)},a)))),("photo"===i||"award"===i||"proceedings"===i)&&React.createElement(x,{type:i,admin:a,conf:n}),"instagram"===i&&React.createElement("div",{className:"empty"},"Instagram feed — follow @student_conference_novisad. (Feed integration can be added later.)")))}function j({lang:e}){const a=u[e];return React.createElement("footer",null,React.createElement("div",{className:"wrap"},React.createElement("div",{className:"fgrid"},React.createElement("div",null,React.createElement("div",{className:"foot-logos"},React.createElement("img",{src:"/media/logo-conference.png",alt:"Student Conference Novi Sad"}),React.createElement("img",{src:"/media/logo-faculty.png",alt:"Poljoprivredni fakultet, Univerzitet u Novom Sadu"})),React.createElement("p",{className:"addr"},a.footOrg),React.createElement("p",{className:"addr",style:{marginTop:6}},a.footAddr)),React.createElement("div",{className:"fcol"},React.createElement("h4",null,a.contactWord),React.createElement("p",null,React.createElement("a",{href:"mailto:smotra@polj.edu.rs"},"smotra@polj.edu.rs")),React.createElement("p",null,React.createElement("a",{href:"https://polj.uns.ac.rs",target:"_blank",rel:"noreferrer"},"polj.uns.ac.rs")),React.createElement("p",null,React.createElement("a",{href:c,target:"_blank",rel:"noreferrer"},"@student_conference_novisad"))),React.createElement("div",{className:"fcol"},React.createElement("h4",null,"Next conference"),React.createElement("p",null,t.no,"st Conference, ",t.year),React.createElement("p",null,t.dates||"Dates to be announced"))),React.createElement("div",{className:"copy"},"© ",(new Date).getFullYear()," Student Conference — ",a.rights)))}const _=["home","about","instructions","proceedings","gallery","awards","contact","admin"];function F(){const e=("undefined"!=typeof window&&window.location.hash?window.location.hash:"#home").replace("#","");return{name:!_.includes(e)||n&&"admin"===e?"home":e}}function B(){const[t,c]=e(F),l="en",[r,s]=e(i),[m,d]=e(null);a(()=>{n||o("/api/conferences").then(e=>{const a=(e||[]).find(e=>"open"===e.status)||(e||[])[0];s(a&&a.areas&&a.areas.length?a:i)}).catch(()=>s(i))},[]),a(()=>{const e=()=>{c(F()),window.scrollTo(0,0)};return window.addEventListener("hashchange",e),()=>window.removeEventListener("hashchange",e)},[]);const u=e=>{c(e),"undefined"!=typeof window&&window.location.hash!=="#"+e.name&&(window.location.hash=e.name),window.scrollTo(0,0)};return React.createElement("div",null,React.createElement(E,{route:t,go:u,lang:l,admin:m,logout:()=>{d(null),u({name:"home"})}}),"home"===t.name&&React.createElement(w,{go:u,lang:l,conf:r}),"about"===t.name&&React.createElement(k,{lang:l}),"instructions"===t.name&&React.createElement(C,{go:u,lang:l}),"proceedings"===t.name&&React.createElement(y,{go:u,lang:l}),"gallery"===t.name&&React.createElement(S,{lang:l}),"awards"===t.name&&React.createElement(T,{lang:l}),"contact"===t.name&&React.createElement(P,{lang:l}),"admin"===t.name&&React.createElement(D,{admin:m,setAdmin:d,conf:r}),React.createElement(j,{lang:l}))}ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(B,null))}();
 </script>
 </body>
 </html>
