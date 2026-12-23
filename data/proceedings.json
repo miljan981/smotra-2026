@@ -15,6 +15,21 @@
   "pdf_url": "/media/proceedings_50th_2026.pdf"
  },
  {
+  "id": 71,
+  "type": "proceedings",
+  "year": "2025",
+  "kind": "",
+  "title": "Proceedings of the 49th Conference for Students of Agriculture and Veterinary Medicine",
+  "authors": "",
+  "area": "",
+  "extra": "",
+  "stored_image": null,
+  "created_at": "2025-11-01T00:00:00",
+  "stored_pdf": "proceedings_49th_2025.pdf",
+  "image_url": null,
+  "pdf_url": "/media/proceedings_49th_2025.pdf"
+ },
+ {
   "id": 8,
   "type": "proceedings",
   "year": "2024",
